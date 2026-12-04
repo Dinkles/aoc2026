@@ -1,5 +1,6 @@
 #include "day.hpp"
 #include "day1.hpp"
+#include "day2.hpp"
 
 #include <filesystem>
 #include <fstream>
@@ -83,6 +84,9 @@ std::unique_ptr<IDay> createDay(int dayNum) {
     switch (dayNum) {
         case 1:
             return std::make_unique<Day1>();
+            break;
+        case 2:
+            return std::make_unique<Day2>();
             break;
         default:
             throw std::invalid_argument("Invalid day number.");
