@@ -3,6 +3,7 @@
 #include "day2.hpp"
 #include "day3.hpp"
 #include "day4.hpp"
+#include "day5.hpp"
 
 #include <filesystem>
 #include <fstream>
@@ -95,6 +96,9 @@ std::unique_ptr<IDay> createDay(int dayNum) {
             break;
         case 4:
             return std::make_unique<Day4>();
+            break;
+        case 5:
+            return std::make_unique<Day5>();
             break;
         default:
             throw std::invalid_argument("Invalid day number.");
