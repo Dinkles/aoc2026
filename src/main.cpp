@@ -4,6 +4,7 @@
 #include "day3.hpp"
 #include "day4.hpp"
 #include "day5.hpp"
+#include "day6.hpp"
 
 #include <filesystem>
 #include <fstream>
@@ -100,6 +101,9 @@ std::unique_ptr<IDay> createDay(int dayNum) {
         case 5:
             return std::make_unique<Day5>();
             break;
+        case 6:
+            return std::make_unique<Day6>();
+            break;
         default:
             throw std::invalid_argument("Invalid day number.");
     }
@@ -114,5 +118,9 @@ std::string loadInput(int dayNum) {
 
     std::ostringstream ss;
     ss << file.rdbuf();
-    return ss.str();
+
+    std::string input = ss.str();
+    input.erase(input.find_last_not_of("\r\n") + 1);
+
+    return input;
 }
