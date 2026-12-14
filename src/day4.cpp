@@ -1,17 +1,13 @@
 #include "day4.hpp"
 
-#include <print>
 #include <ranges>
 #include <vector>
 
 int Day4::part1(std::string_view input) {
     int answer = 0;
 
-    // strip trailing newline
-    input.remove_suffix(input.size() - input.find_last_not_of("\r\n") - 1);
-
-    std::vector<std::vector<char>> barcodes
-        = input | std::views::split('\n') | std::ranges::to<std::vector<std::vector<char>>>();
+    std::vector<std::vector<char>> barcodes =
+        input | std::views::split('\n') | std::ranges::to<std::vector<std::vector<char>>>();
 
     for (const auto& barcode : barcodes) {
         bool found = true;
@@ -65,10 +61,11 @@ int Day4::part1(std::string_view input) {
 int Day4::part2(std::string_view input) {
     int answer = 0;
 
-    std::vector<char> barcode = input | std::views::filter([](char c) {
+    std::vector<char> barcode = input
+        | std::views::filter([](char c) {
                                     return c != '\n';
                                 })
-                                | std::ranges::to<std::vector<char>>();
+        | std::ranges::to<std::vector<char>>();
 
     bool found = true;
     for (int chunkSize = 1; chunkSize < static_cast<int>(barcode.size()); chunkSize++) {

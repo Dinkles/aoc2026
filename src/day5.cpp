@@ -126,14 +126,12 @@ int parseButton(int current, std::string_view button) {
 }
 
 int Day5::part1(std::string_view input) {
-    // strip trailing newline
-    input.remove_suffix(input.size() - input.find_last_not_of("\r\n") - 1);
-
-    std::vector<std::string> buttons = input | std::views::filter([](char c) {
+    std::vector<std::string> buttons = input
+        | std::views::filter([](char c) {
                                            return c != '[' && c != ']';
                                        })
-                                       | std::views::split(' ')
-                                       | std::ranges::to<std::vector<std::string>>();
+        | std::views::split(' ')
+        | std::ranges::to<std::vector<std::string>>();
 
     std::unordered_set<int> results;
 
@@ -154,14 +152,12 @@ int Day5::part1(std::string_view input) {
 }
 
 int Day5::part2(std::string_view input) {
-    // strip trailing newline
-    input.remove_suffix(input.size() - input.find_last_not_of("\r\n") - 1);
-
-    std::vector<std::string> buttons = input | std::views::filter([](char c) {
+    std::vector<std::string> buttons = input
+        | std::views::filter([](char c) {
                                            return c != '[' && c != ']';
                                        })
-                                       | std::views::split(' ')
-                                       | std::ranges::to<std::vector<std::string>>();
+        | std::views::split(' ')
+        | std::ranges::to<std::vector<std::string>>();
 
     std::unordered_set<int> results;
     std::queue<int> queue;

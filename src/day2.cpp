@@ -8,9 +8,6 @@ int Day2::part1(std::string_view input) {
     std::vector<char> waypoints{'r', 'o', 'y', 'g', 'b', 'v'};
     unsigned int pos = 0;
 
-    // strip newline
-    input.remove_suffix(input.size() - input.find_last_not_of("\r\n") - 1);
-
     for (const auto& c : input) {
         if (waypoints[pos] == c) {
             answer++;
@@ -43,7 +40,6 @@ int Day2::part2(std::string_view input) {
     std::vector<char> violet{'v', 'b', 'g', 'y', 'o', 'r'};
     unsigned int pos = 0;
 
-    input.remove_suffix(input.size() - input.find_last_not_of("\r\n") - 1);
     std::vector<char> program(input.begin(), input.end());
 
     // handle the first case sepratly since we always want to start with the furthest distance from r

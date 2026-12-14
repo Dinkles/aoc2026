@@ -10,15 +10,17 @@ int Day1::part1(std::string_view input) {
     int answer = 1;
     std::unordered_map<int, int> map;
 
-    auto pipeline = input | std::views::split('\n') | std::views::transform([](auto&& line) {
+    auto pipeline = input
+        | std::views::split('\n')
+        | std::views::transform([](auto&& line) {
                         return std::string_view(line.begin(), line.end());
                     })
-                    | std::views::filter([](std::string_view sv) {
-                          return !sv.empty();
-                      })
-                    | std::views::transform([](std::string_view sv) {
-                          return std::stoi(std::string(sv));
-                      });
+        | std::views::filter([](std::string_view sv) {
+                        return !sv.empty();
+                    })
+        | std::views::transform([](std::string_view sv) {
+                        return std::stoi(std::string(sv));
+                    });
 
     for (const auto& a : pipeline) {
         map[a]++;
@@ -40,15 +42,17 @@ int Day1::part2(std::string_view input) {
     int answer = 1;
     std::unordered_map<int, int> map;
 
-    auto pipeline = input | std::views::split('\n') | std::views::transform([](auto&& line) {
+    auto pipeline = input
+        | std::views::split('\n')
+        | std::views::transform([](auto&& line) {
                         return std::string_view(line.begin(), line.end());
                     })
-                    | std::views::filter([](std::string_view sv) {
-                          return !sv.empty();
-                      })
-                    | std::views::transform([](std::string_view sv) {
-                          return std::stoi(std::string(sv));
-                      });
+        | std::views::filter([](std::string_view sv) {
+                        return !sv.empty();
+                    })
+        | std::views::transform([](std::string_view sv) {
+                        return std::stoi(std::string(sv));
+                    });
 
     for (const auto& a : pipeline) {
         map[a]++;

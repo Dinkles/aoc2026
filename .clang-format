@@ -26,7 +26,16 @@ SpaceAfterCStyleCast: false
 SpacesInCStyleCastParentheses: false
 SpaceBeforeCpp11BracedList: false
 Cpp11BracedListStyle: true
-BreakBeforeBinaryOperators: All
+BreakBeforeBinaryOperators: NonAssignment
+AlignOperands: DontAlign
+
+# binary operators
+BreakBinaryOperations:
+  Default: Never
+  PerOperator:
+    - Operators: ['|']
+      Style : OnePerLine
+      MinChainLength: 2
 
 # pointers
 DerivePointerAlignment: false

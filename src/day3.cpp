@@ -7,11 +7,8 @@
 int Day3::part1(std::string_view input) {
     int answer = 0;
 
-    // strip trailing newline
-    input.remove_suffix(input.size() - input.find_last_not_of("\r\n") - 1);
-
-    std::vector<std::vector<char>> grid
-        = input | std::views::split('\n') | std::ranges::to<std::vector<std::vector<char>>>();
+    std::vector<std::vector<char>> grid =
+        input | std::views::split('\n') | std::ranges::to<std::vector<std::vector<char>>>();
 
     // loops through each character in our grid, checks if we have a tree, finds the next tree in
     // the row, calculates the gap between them, and then checks if the corresponding bottom corners
@@ -39,18 +36,15 @@ int Day3::part1(std::string_view input) {
 int Day3::part2(std::string_view input) {
     int answer = 0;
 
-    // strip trailing newline
-    input.remove_suffix(input.size() - input.find_last_not_of("\r\n") - 1);
-
-    std::vector<std::vector<char>> grid
-        = input | std::views::split('\n') | std::ranges::to<std::vector<std::vector<char>>>();
+    std::vector<std::vector<char>> grid =
+        input | std::views::split('\n') | std::ranges::to<std::vector<std::vector<char>>>();
 
     const int height = static_cast<int>(grid.size());
 
     // lambda to make bounds and tree checking easier
     auto isTree = [&](int row, int column) {
         return row >= 0 && row < height && column >= 0
-               && column < static_cast<int>(grid[row].size()) && grid[row][column] == '#';
+            && column < static_cast<int>(grid[row].size()) && grid[row][column] == '#';
     };
 
     for (int row = 0; row < height; row++) {
